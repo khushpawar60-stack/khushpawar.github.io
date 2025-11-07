@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Happy Birthday Aarushi 🎂</title>
+<style>
+  :root{--bg:#0f1724;--card:#0b1220;--accent:#ff6b6b;--muted:#9aa6b2}
+  html,body{height:100%;margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial}
+  body{background:
+    radial-gradient(1200px 600px at 10% 10%, rgba(255,107,107,0.06), transparent 10%),
+    radial-gradient(900px 500px at 90% 90%, rgba(99,102,241,0.05), transparent 10%),
+    var(--bg); display:grid; place-items:center; color:#e6eef6}
+  .card{width:min(860px,94vw); background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01)); border-radius:18px; padding:28px; box-shadow: 0 10px 30px rgba(2,6,23,0.6); position:relative; overflow:hidden}
+  h1{margin:0;font-size:clamp(26px,5vw,40px); letter-spacing:-0.02em; display:flex; gap:12px; align-items:center}
+  .subtitle{color:var(--muted); margin-top:6px; font-size:0.95rem}
+  .message{margin-top:18px; line-height:1.45; font-size:1.05rem; color:#dfeaf6; white-space:pre-wrap}
+  .actions{display:flex; gap:12px; margin-top:22px; flex-wrap:wrap}
+  .btn{background:linear-gradient(90deg,var(--accent),#ff9a6c); color:#041022; border:none; padding:12px 14px; border-radius:12px; font-weight:700; cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; gap:10px; box-shadow:0 6px 18px rgba(255,107,107,0.12)}
+  .btn.ghost{background:transparent; color:#dfeaf6; border:1px solid rgba(255,255,255,0.06); box-shadow:none; font-weight:600}
+  footer{margin-top:18px; color:var(--muted); font-size:0.9rem}
+  /* simple confetti */
+  .confetti-piece{position:absolute; width:10px; height:14px; opacity:0; transform-origin:center; border-radius:2px}
+  @keyframes fall { 0%{transform:translateY(-40vh) rotate(0) scale(1); opacity:1} 100%{transform:translateY(110vh) rotate(720deg) scale(.9); opacity:1}}
+  @media (max-width:520px){ .card{padding:18px} .message{font-size:1rem} }
+</style>
+</head>
+<body>
+<div class="card" id="card">
+  <h1>Happy Birthday, Aarushi! <span style="font-size:0.6em">🎉</span></h1>
+  <div class="subtitle">A little note from someone who cares about you 💛</div>
+
+  <div class="message" id="message">
+Happy Birthday, Aarushi! 💫
+Today isn’t just your special day — it’s a reminder of how lucky I am to have someone like you in my life. You’re not just a friend or someone I adore; you’re truly a gem, rare and irreplaceable.🫶🤌🧿 Your smile can turn any dull moment into something beautiful in my life, and your kindness win's my heart every single day🤭😌. You’ve stood by me with care, laughter, and understanding, and my overthinking 🤭🙃 I can’t thank you enough for that.  You makes my normal, simple and stressful day in the best one 🫣 just by sending the "hello" msg at 7 pm and the call of 45 mins is the best time of my dayyyyyyyyy i can't even express, but Yahh ik you will understand it 🤭😂.On your birthday, I just want you to know how deeply you are mean to me ik I'm not telling this everyday but you are means a lot for me 🤭🫣🫶. You deserve all The happiness, success, and peace in the world.I’ll always be here to cheer for you, support you, and celebrate you😌🤗 —  Wishing you endless joy, countless smiles, and moments that make your heart glow. You’re truly truly trulyyyyy very kind with me and hoyy jj ne because uk tuu sarriiiii cheeeee bauuu 😂😂🫶,  you are my gem forever. 💖✨
+Happppyyyyyyyy birthdayyyyyyyyyy AARUSHIIIIIIIIII 🥳🥳🫶🧿........
+
+  <div class="actions">
+    <a class="btn" id="whatsappBtn" href="#" target="_blank" rel="noopener">Send on WhatsApp →</a>
+    <a class="btn ghost" id="downloadBtn" href="#" download="happy-birthday-aarushi.html">Download as file</a>
+  </div>
+
+  <footer>Tip: If you want this as a shareable link, follow the GitHub Pages steps below (free).</footer>
+</div>
+
+<!-- confetti pieces -->
+<script>
+  // Build confetti
+  const colors = ['#ff6b6b','#ffd166','#7bed9f','#9ad0f5','#c792ea']
+  const card = document.getElementById('card')
+  for(let i=0;i<30;i++){
+    const el = document.createElement('div')
+    el.className='confetti-piece'
+    el.style.background = colors[i % colors.length]
+    el.style.left = Math.random()*100 + '%'
+    el.style.top = Math.random()*-30 + 'vh'
+    el.style.width = (8 + Math.random()*10)+'px'
+    el.style.height = (10 + Math.random()*12)+'px'
+    el.style.transform = 'rotate('+ (Math.random()*360) +'deg)'
+    el.style.animation = 'fall '+ (3 + Math.random()*4) +'s linear ' + (Math.random()*1.5) + 's infinite'
+    card.appendChild(el)
+  }
+
+  // Pre-filled WhatsApp text (same message)
+  const messageText = `Happy Birthday, Aarushi! 🎉%0A%0AYou are the most glowing, kind-hearted gem I know — every day with you feels brighter.%0A%0AI wish you laughter that never ends, dreams that always find their way, and little surprises that make your heart smile.%0A%0AThank you for being you — sweet, strong, and endlessly lovely. I’m here cheering for you, today and always.%0A%0AMay this year bring everything beautiful that you deserve. With all my love — happy birthday! 🎂✨`
+  // WhatsApp link (opens composer with message)
+  const waLink = `https://wa.me/?text=${messageText}`
+  document.getElementById('whatsappBtn').href = waLink
+
+  // Download link: create a blob of this page's HTML so user can download easily
+  (function prepareDownload(){
+    const html = `<!doctype html>\n` + document.documentElement.outerHTML
+    const blob = new Blob([html], {type:'text/html'})
+    const url = URL.createObjectURL(blob)
+    const dl = document.getElementById('downloadBtn')
+    dl.href = url
+  })()
+</script>
+</body>
+</html>
